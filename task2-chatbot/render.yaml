@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: mr-zaka-chatbot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: PROVIDER
+        value: google
+      - key: MODEL
+        value: gemini-3.5-flash-lite
+      - key: GOOGLE_API_KEY
+        sync: false

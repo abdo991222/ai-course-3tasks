@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: egypt-climate-rag
+    runtime: python
+    plan: free
+    # buildCommand بينزّل موديل الـ embeddings مرة واحدة وقت البناء،
+    # عشان أول طلب بعد ما السيرفر ينام ما يستناش تحميل 470 ميجا.
+    buildCommand: pip install -r requirements.txt && python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')"
+    startCommand: python app.py
+    envVars:
+      - key: PROVIDER
+        value: google
+      - key: PRIMARY_MODEL
+        value: gemini-3.5-flash-lite
+      - key: FALLBACK_MODEL
+        value: gemini-3.1-flash-lite
+      - key: GOOGLE_API_KEY
+        sync: false
