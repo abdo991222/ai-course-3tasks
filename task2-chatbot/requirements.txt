@@ -1,11 +1,8 @@
+streamlit
 gradio
 langchain
 langchain-core
-langchain-community
 langchain-openai
-langchain-huggingface
-langchain-chroma
-chromadb
-sentence-transformers
-pypdf
+langchain-groq
+langchain-google-genai
 python-dotenv
